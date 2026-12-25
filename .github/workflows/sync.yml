@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
   schedule:
-    # 行政事業レビューの URL の追加と差し替えを取り込む。毎月 13 日 04:00 JST に取る（gov_documents の取り込みより前）
-    - cron: "0 19 12 * *"
+    # 会議の新しい資料と、行政事業レビューの URL の追加・差し替えを取り込む。毎週日曜 04:00 JST
+    - cron: "0 19 * * 6"
   workflow_dispatch:
 
 concurrency:
@@ -21,5 +21,7 @@ jobs:
     uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
     with:
       dataset_name: cas
+      # 会議の資料は 1 回に 2 時間分まで取得し、残りは次の回に続ける
+      timeout_minutes: 330
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

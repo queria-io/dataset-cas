@@ -20,4 +20,6 @@ jobs:
       - uses: astral-sh/setup-uv@v7
       - run: uv sync
       - run: uv run python -c "from pipelines import plans; plans.download_plans(); plans.build_plans_parquet()"
+      - run: uv run python -c "from pipelines import councils; councils.download_councils()"
+      - run: uv run python -c "from pipelines import white_papers; white_papers.download_white_papers()"
       - run: uv run dbt build --profiles-dir ci
