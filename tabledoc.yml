@@ -1,6 +1,8 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: cas
-title: 内閣官房
+title:
+  ja: 内閣官房
+  en: Cabinet Secretariat
 description: |-
   内閣官房のウェブサイト（www.cas.go.jp）が公開する資料のデータセットです。行政事業レビューのシートが関係する計画・通知等として挙げる内閣官房のサイトの PDF を、ページごとの本文で持ちます（plans）。会議のページに載っている資料は、一覧と、府省が作った PDF の原本・ページごとの文字起こしを持ちます（councils）。首相官邸のサイトから移転した会議の資料も含みます。毎週、新しい資料とシートの URL を取り込みます。
 
@@ -35,6 +37,10 @@ schemas:
       ja: 白書
       en: White papers
   - name: councils
-    title: 会議の資料
+    title:
+      ja: 会議の資料
+      en: Meeting materials
   - name: plans
-    title: 計画・通知等
+    title:
+      ja: 計画・通知等
+      en: Plans and notices
