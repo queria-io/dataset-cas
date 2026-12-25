@@ -14,6 +14,11 @@ models:
   cas:
     +database: cas
     +materialized: table
+    councils:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
     plans:
       raw:
         +materialized: table
