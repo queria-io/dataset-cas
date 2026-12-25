@@ -30,6 +30,10 @@ spatial_coverage:
   - JP
 update_frequency: weekly
 schemas:
+  - name: white_papers
+    title:
+      ja: 白書
+      en: White papers
   - name: councils
     title: 会議の資料
   - name: plans

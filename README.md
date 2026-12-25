@@ -2,6 +2,20 @@
 
 内閣官房のウェブサイト（www.cas.go.jp）が公開する資料を収録した Queria のデータセット（`queria/cas`）です。
 
+## 白書（white_papers）
+
+2021 年（令和3年版）からの水循環白書の PDF を収録しています。
+
+| テーブル | 内容 |
+| --- | --- |
+| `white_papers.documents` | 1 行が 1 つの PDF の URL。白書の名前・年版・題名・原本 |
+| `white_papers.pages` | 1 行が 1 ページの文字起こし |
+
+- PDF の原本をアセットとして保存しています（`asset_sha256`）。図表には内閣官房以外の著作物が含まれることがあります
+- 文字の入っていないページは、国立国会図書館の [NDLOCR-Lite](https://github.com/ndl-lab/ndlocr-lite)（CC BY 4.0）で読んでいます（`transcription` が `ocr`）
+- 府省のサイトに PDF が載っている年版だけを収録しています。国立国会図書館のアーカイブに移った年版は含みません
+- 取り込みは dataset-shared の `white_papers.py` で行います。1 秒に 1 回の頻度で、新しい年版から取得します
+
 ## 計画・通知等（plans）
 
 

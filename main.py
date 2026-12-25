@@ -9,7 +9,7 @@ import logging
 
 from dbt.cli.main import dbtRunner
 
-from pipelines import councils, plans
+from pipelines import councils, plans, white_papers
 
 # dbt を読み込むとルートロガーが先に設定されるので、force で上書きする
 logging.basicConfig(level=logging.INFO, format="%(message)s", force=True)
@@ -27,6 +27,8 @@ def main():
     logger.info("1/3: plans (行政事業レビューが挙げる計画・通知等)")
     plans.download_plans()
     plans.build_plans_parquet()
+    logger.info("white_papers (白書)")
+    white_papers.download_white_papers()
     logger.info("2/3: councils (会議の資料)")
     councils.download_councils()
     logger.info("3/3: dbt build")
