@@ -9,6 +9,7 @@
 """
 
 import os
+import time
 
 from shared.council_materials import Site, ingest_files, ingest_links
 
@@ -20,9 +21,16 @@ SITE = Site(
     ),
     user_agent="queria-dataset-cas (+https://queria.io/)",
 )
-# Sync の timeout_minutes (350) から、一覧の取得と dbt build・fdl commit・push の時間を引いた残り
-MAX_MINUTES = int(os.environ.get("CAS_COUNCILS_MAX_MINUTES", "200"))
+# 会議の資料の取得を終える時刻（ビルドの開始からの分）。Sync の timeout_minutes (350) から、
+# dbt build・fdl commit・push の時間を引いた残り。一覧の取得にかかった時間は、資料の取得から減らす
+FINISH_MINUTES = int(os.environ.get("CAS_COUNCILS_FINISH_MINUTES", "270"))
+STARTED = time.monotonic()
+
+
+def remaining_minutes() -> float:
+    return max(0, FINISH_MINUTES - (time.monotonic() - STARTED) / 60)
 
 
 def download_councils() -> None:
-    ingest_files(SITE, ingest_links(SITE, skip_unchanged=True), max_minutes=MAX_MINUTES)
+    links = ingest_links(SITE, skip_unchanged=True)
+    ingest_files(SITE, links, max_minutes=remaining_minutes())
