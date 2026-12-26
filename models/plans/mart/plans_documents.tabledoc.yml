@@ -1,5 +1,7 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 行政事業レビューが挙げる計画・通知等の PDF
+title:
+  ja: 行政事業レビューが挙げる計画・通知等の PDF
+  en: PDFs of plans and notices cited in the administrative project reviews
 description: |-
   行政事業レビューのシートが「関係する計画・通知等」に挙げる URL のうち、内閣官房のサイト（www.cas.go.jp）の PDF の一覧です。1 行が 1 つの URL で、2024 年度のシートから収録しています。首相官邸のサイトの会議のページ（www.kantei.go.jp/jp/singi/）は内閣官房のサイト（www.cas.go.jp/jp/seisakukaigi/）に移転したので、シートの URL が官邸のものも移転先から取得して収録しています。
 
