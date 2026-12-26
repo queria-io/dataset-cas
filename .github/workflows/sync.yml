@@ -21,7 +21,9 @@ jobs:
     uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
     with:
       dataset_name: cas
-      # 会議の資料は 1 回に 2 時間分まで取得し、残りは次の回に続ける
-      timeout_minutes: 330
+      # 会議の資料は 1 回に 200 分まで取得し、残りは次の回に続ける
+      timeout_minutes: 350
+      # 1 回に取得する PDF が 10GB ほどになる
+      free_disk: true
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
