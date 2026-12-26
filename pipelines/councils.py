@@ -20,9 +20,9 @@ SITE = Site(
     ),
     user_agent="queria-dataset-cas (+https://queria.io/)",
 )
-# Sync の timeout_minutes (330) から、一覧の取得と dbt build・fdl commit・push の時間を引いた残り
-MAX_MINUTES = int(os.environ.get("CAS_COUNCILS_MAX_MINUTES", "120"))
+# Sync の timeout_minutes (350) から、一覧の取得と dbt build・fdl commit・push の時間を引いた残り
+MAX_MINUTES = int(os.environ.get("CAS_COUNCILS_MAX_MINUTES", "200"))
 
 
 def download_councils() -> None:
-    ingest_files(SITE, ingest_links(SITE), max_minutes=MAX_MINUTES)
+    ingest_files(SITE, ingest_links(SITE, skip_unchanged=True), max_minutes=MAX_MINUTES)
