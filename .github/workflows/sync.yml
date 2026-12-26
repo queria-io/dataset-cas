@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
   schedule:
-    # 会議の新しい資料と、行政事業レビューの URL の追加・差し替えを取り込む。毎週日曜 04:00 JST
-    - cron: "0 19 * * 6"
+    # 会議の新しい資料と、行政事業レビューの URL の追加・差し替えを取り込む。毎日 04:00 JST
+    - cron: "0 19 * * *"
   workflow_dispatch:
 
 concurrency:
