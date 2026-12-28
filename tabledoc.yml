@@ -9,9 +9,14 @@ description: |-
   出典：行政事業レビュー見える化サイト（https://rssystem.go.jp）、内閣官房ウェブサイト（https://www.cas.go.jp/）の各資料を加工して作成
 image: cover.png
 topics:
-  - 内閣官房
-  - 行政事業レビュー
-  - 計画・通知等
+  ja:
+    - 内閣官房
+    - 行政事業レビュー
+    - 計画・通知等
+  en:
+    - Cabinet Secretariat
+    - administrative project review
+    - plans and notices
 language: ja
 licenses:
   - JP-PDL-1.0
