@@ -1,4 +1,5 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: councils.pages
 title:
   ja: 会議の資料の文字起こし
   en: Transcribed meeting materials
